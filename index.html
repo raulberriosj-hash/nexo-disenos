@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diseños de Nexo</title>
+<link rel="icon" href="img/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Colores del Inelcom Design System */
+:root{--azul:#061b37;--fondo:#f1f7f9;--tinta:#1f303a;--texto:#354953;--suave:#495d67;--borde:#ccdae0;--marca:#00bfd6;--marca-osc:#126378}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--azul);color:#fff;padding:32px max(5vw,16px) 200px}
+.ancho,main{max-width:1240px;margin-inline:auto}
+header img{display:block;width:172px;height:auto}
+h1{font-size:clamp(34px,4.4vw,48px);line-height:1.1;letter-spacing:-.02em;margin-block:48px 8px}
+header p{margin-block:0;color:#ccdae0;font-size:18px}
+main{width:min(90vw,calc(100vw - 32px));margin-top:-152px;padding-bottom:64px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:32px}
+li{display:flex;flex-direction:column;background:#fff;border:1px solid var(--borde);border-radius:16px;overflow:hidden}
+.foto{display:block;background:#e3ebef;border-bottom:1px solid var(--borde)}
+.foto img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top}
+.txt{display:flex;flex-direction:column;flex:1;padding:24px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--suave)}
+.est{padding:3px 12px;border-radius:99px;font-weight:600;background:#e3ebef;color:var(--texto)}
+.est.revision{background:#fdedc8;color:#8f3411}.est.aprobado{background:#dcfce7;color:#166534}.est.desarrollo{background:#dde2ff;color:#3825ae}
+h2{font-size:24px;line-height:1.3;letter-spacing:-.01em;margin:12px 0 6px}
+.txt>p{margin:0 0 20px;color:var(--texto)}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto}
+.acc a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--borde);color:var(--marca-osc)}
+.acc a:hover{background:#ebffff;border-color:var(--marca-osc)}
+.acc .pri{background:var(--marca);border-color:var(--marca);color:#030c16}.acc .pri:hover{background:#1ce0f4;border-color:#1ce0f4}
+.txt>.nota{margin:-8px 0 20px;font-size:14px;color:var(--suave)}
+a:focus-visible{outline:3px solid var(--marca-osc);outline-offset:2px}.foto:focus-visible{outline-offset:-3px}
+footer{margin-top:32px;font-size:14px;color:var(--suave)}
+@media(max-width:600px){header{padding-top:24px}h1{margin-top:32px}ul{gap:20px}.txt{padding:20px}.acc a{flex:1 1 auto;justify-content:center}}
+</style>
+</head>
+<body>
+<header><div class="ancho">
+<img src="img/logo-inelcom.png" alt="Inelcom Chile" width="480" height="87">
+<h1>Diseños de Nexo</h1>
+<p>Maquetas y prototipos en un solo lugar.</p>
+</div></header>
+<main>
+<ul id="lista"></ul>
+<footer>Los proyectos y clientes que aparecen en los diseños son ficticios.</footer>
+</main>
+<script src="disenos.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const CLASE={"En revisión":"revision","Aprobado":"aprobado","En desarrollo":"desarrollo"};
+const fecha=f=>{const [a,m,d]=f.split("-");return `${+d} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m-1]} de ${a}`};
+const enlace=(url,txt,clase,nombre)=>`<a href="${esc(url)}" target="_blank" rel="noopener" class="${clase}" aria-label="${txt}: ${esc(nombre)}">${txt}</a>`;
+const orden=[...DISENOS].sort((a,b)=>b.fecha.localeCompare(a.fecha));
+document.getElementById("lista").innerHTML=orden.map(d=>`<li>
+<a class="foto" href="${esc(d.web||d.archivo||d.repo)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(d.imagen)}" alt=""></a>
+<div class="txt"><div class="meta"><span class="est ${CLASE[d.estado]||""}">${esc(d.estado)}</span><span>Actualizado el ${fecha(d.fecha)}</span></div>
+<h2>${esc(d.nombre)}</h2><p>${esc(d.descripcion)}</p>
+${d.web?"":`<p class="nota">Aún no se ve en línea. Descarga el archivo desde GitHub y ábrelo con doble clic.${d.privado?" Necesitas acceso al repositorio.":""}</p>`}
+<div class="acc">${d.web?enlace(d.web,"Abrir diseño","pri",d.nombre):d.archivo?enlace(d.archivo,"Ir al archivo","pri",d.nombre):""}${enlace(d.repo,"Ver repositorio","",d.nombre)}</div>
+</div></li>`).join("");
+}
+</script>
+</body>
+</html>
