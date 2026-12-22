@@ -27,5 +27,27 @@ const DISENOS = [
     archivo: "",
     repo: "https://github.com/raulberriosj-hash/NEXO-Analisis-de-Quiebre",
     privado: false
+  },
+  {
+    nombre: "Cuadro de Mando B2B",
+    descripcion: "Indicadores de la Agenda de Red: sincronización con Tigo, estado de las agendas, tiempos de gestión y cumplimiento.",
+    estado: "Prototipo",
+    fecha: "2026-12-22",
+    imagen: "img/cuadro-de-mando.jpg",
+    web: "https://raulberriosj-hash.github.io/cuadro-de-mando-b2b/",
+    archivo: "",
+    repo: "https://github.com/raulberriosj-hash/cuadro-de-mando-b2b",
+    privado: false
+  },
+  {
+    nombre: "Agenda de Red B2B",
+    descripcion: "Agenda trabajos de red a partir de un proyecto y sus accesos, y permite seguir el envío de cada agenda.",
+    estado: "En desarrollo",
+    fecha: "2026-11-26",
+    imagen: "img/agenda-de-red.jpg",
+    web: "https://raulberriosj-hash.github.io/Agenda-Red-B2B/",
+    archivo: "",
+    repo: "https://github.com/raulberriosj-hash/Agenda-Red-B2B",
+    privado: false
   }
 ];
