@@ -12,10 +12,10 @@ const DISENOS = [
     estado: "En revisión",
     fecha: "2026-12-22",
     imagen: "img/edicion-multiple.jpg",
-    web: "",
-    archivo: "https://github.com/raulberriosj-hash/nexo-edicion-multiple/blob/main/maqueta-edicion-multiple.html",
+    web: "https://raulberriosj-hash.github.io/nexo-edicion-multiple/",
+    archivo: "",
     repo: "https://github.com/raulberriosj-hash/nexo-edicion-multiple",
-    privado: true
+    privado: false
   },
   {
     nombre: "Análisis de Quiebre",
